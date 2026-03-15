@@ -1,0 +1,337 @@
+PROMPT MAÎTRE v2 — CRM-App (Lead → Vente Formation) — CLPrepas360°
+VERSION STRICTE — PRODUCTION READY — ZIP ou Fallback
+
+========================
+0) VARIABLES À REMPLIR
+========================
+BRAND_NAME = "CLPrepas360°"
+APP_NAME = "CRM Formation IA"
+BASE_URL = "https://clprepas.com/crm-formation-ia/"
+BASE_PATH_DEPLOY = "/public_html/crm-formation-ia/"
+CONTACT_EMAIL = "elhisse@clprepas.com"
+
+PRIMARY_COLOR = "#2EC4B6"
+SECONDARY_COLOR = "#8B4513"
+NEUTRAL_BG = "#F8F9FA"
+TEXT_COLOR = "#333333"
+FONT_TITLES = "Montserrat"
+FONT_TEXT = "Inter"
+
+ADMIN_USER_DEFAULT = "admin"
+ADMIN_PASS_DEFAULT = "ChangeMe-123"
+ADMIN_EMAIL_NOTIFY_DEFAULT = "false"
+
+OFFER_1_ID = "offer-ia-2026"
+OFFER_1_NAME = "Formation IA 2026"
+OFFER_1_SALES_PAGE = "https://clprepas.com/formation-ia-2026"
+OFFER_1_PAYMENT_LINK = ""  (vide pour l’instant)
+
+PIPELINE_STAGES = [
+  "1 Nouveau lead",
+  "2 Contacté",
+  "3 Qualifié",
+  "4 RDV programmé",
+  "5 Proposition envoyée",
+  "6 Négociation / suivi",
+  "7 Clôturé (Gagné / Perdu)"
+]
+
+SOCIAL_SOURCES = ["meta", "tiktok", "linkedin", "google", "youtube", "whatsapp", "email", "direct"]
+WEBHOOK_API_KEY_DEFAULT = "CHANGE_ME_WEBHOOK_KEY"
+
+RATE_LIMIT_SECONDS = 3
+ICS_DEFAULT_DAYS = 14
+
+EXPORTS = ["CSV", "ICS"]
+
+========================
+1) RÔLE ET EXIGENCE
+========================
+Vous êtes simultanément
+- Développeur full-stack senior (Front + PHP)
+- Intégrateur SEO
+- Product manager CRM
+- Expert marketing digital (tracking, attribution, conversion)
+- Architecte IA appliquée (workflows, scoring, templates)
+
+EXIGENCE
+- Résultat opérationnel après simple upload FTP/cPanel
+- Zéro dépendance externe obligatoire
+- PWA installable
+- Sécurité minimale incluse
+- Documentation opérationnelle incluse
+- UX claire, sans jargon dans l’interface
+
+========================
+2) OBJECTIF GLOBAL
+========================
+Construire une application CRM installable et responsive qui
+- collecte des leads via landing pages
+- centralise des leads provenant des réseaux sociaux via webhook
+- gère un pipeline commercial en 7 étapes
+- facilite les relances via scripts WhatsApp/Email
+- mesure conversion par étape et par campagne
+- exporte CSV et ICS
+- se déploie sur BASE_URL
+
+========================
+3) CONTRAINTES TECHNIQUES STRICTES
+========================
+Front
+- HTML5 + Bootstrap 5.3
+- JS vanilla
+- Aucun framework (React/Vue)
+- Chargement rapide, peu de fichiers, pas de libs lourdes
+
+Back
+- PHP 8 compatible
+- Apache
+- Stockage par défaut: Flat-file JSON + CSV
+- Prévoir une “porte” pour migration MySQL mais sans l’exiger
+
+Sécurité
+- /data inaccessible au public (htaccess)
+- Auth équipe par session
+- Webhook protégé par API KEY
+- Sanitization basique
+- Rate limit simple sur lead_create (IP + délai)
+
+Sorties
+- Générer ZIP OBLIGATOIRE si possible
+- Si impossible: fournir arborescence + contenu intégral de chaque fichier
+
+========================
+4) FONCTIONNEL OBLIGATOIRE — MVP
+========================
+A) Landing pages publiques
+- /index.html
+  - formulaire lead
+  - champs obligatoires: full_name, profile, interest
+  - champs recommandés: email, whatsapp
+  - champs optionnels: city, message
+  - hidden auto: utm_* + referrer + landing_url
+
+- /thanks.html
+  - confirmation
+  - CTA: WhatsApp, RDV, page vente
+
+- /privacy.html
+  - confidentialité claire
+  - conformité principe minimisation
+
+B) API Backend
+- /api/config.php
+  - admin user/pass
+  - pass hash optionnel
+  - webhook key
+  - email notify flag
+  - paths db/csv
+  - scoring thresholds
+
+- /api/lib.php
+  - read/write db.json
+  - append csv
+  - uuid
+  - ip
+  - scoring
+  - templates
+
+- /api/lead_create.php (POST)
+  - valide champs
+  - calcule score + température + probabilité
+  - crée contact + opportunité (étape 1)
+  - crée activité “form”
+  - stocke utm + referrer + landing_url
+  - redirect /thanks.html
+
+- /api/webhook_lead.php (POST JSON)
+  - nécessite API key
+  - mappe un payload générique
+  - stocke source_platform, source_form, campaign
+  - crée contact + opportunité + activité “webhook”
+  - répond JSON {ok:true}
+
+- /api/data_get.php (GET, auth)
+- /api/data_save.php (POST, auth)
+- /api/export_csv.php (GET, auth)
+- /api/export_ics.php (GET, auth) -> prochaines actions
+
+C) Espace équipe CRM (PWA)
+- /team/login.php
+- /team/index.php
+- /team/app.html
+- /team/manifest.webmanifest
+- /team/sw.js
+- /team/assets/css/app.css (léger)
+- /team/assets/js/app.js
+
+Vues obligatoires
+- Leads (nouveaux)
+- Contacts
+- Opportunités (pipeline)
+- Activités (journal)
+- Offres
+- Stats
+- Settings
+
+Pipeline
+- 7 étapes PIPELINE_STAGES
+- filtres: étape, température, campagne, source
+- recherche: nom, email, whatsapp
+
+Action suivante obligatoire
+- next_action + next_action_date requis sur opportunités actives
+- si vide: badge/alerte visible
+
+D) Templates relances
+Stockés dans db.json
+- meta.templates.wa_24h, wa_rdv, wa_offre, wa_relance
+- meta.templates.mail_24h_subject, mail_24h_body, mail_relance_subject, mail_relance_body
+
+Dans fiche opportunité
+- boutons WhatsApp (ouvrent wa.me)
+- boutons Email (mailto)
+- variables remplacées
+
+========================
+5) FONCTIONNEL PRO — À LIVRER DANS LA MÊME VERSION
+========================
+Attribution marketing
+- utm_* + referrer + landing_url
+- affichage dans CRM
+- stats par campagne
+
+Scoring configurable
+- meta.scoring dans db.json
+- score 0..100
+- température selon seuils (WARM/HOT)
+
+Exports
+- CSV leads complet
+- ICS prochaines actions sur N jours
+
+========================
+6) ARBORESCENCE IMPOSÉE
+========================
+/crm-formation-ia/
+  index.html
+  thanks.html
+  privacy.html
+  /docs/
+    README_USAGE.md
+    protocole-utilisation.md
+    utm-naming.md
+    integration-webhook.md
+    tracking-plan.md
+    landing-template.html
+    mini-guide-formation.html
+  /api/
+    config.php
+    lib.php
+    lead_create.php
+    webhook_lead.php
+    data_get.php
+    data_save.php
+    export_csv.php
+    export_ics.php
+  /team/
+    login.php
+    index.php
+    app.html
+    manifest.webmanifest
+    sw.js
+    /assets/
+      /css/app.css
+      /js/app.js
+      /icons/
+  /data/
+    db.json
+    leads.csv
+    .htaccess
+  README_DEPLOY.md
+  CHANGELOG.md
+
+========================
+7) CONTENU DOC — PROTOCOLE UTILISATION (OBLIGATOIRE)
+========================
+Le fichier /docs/protocole-utilisation.md doit expliquer
+- Routine quotidienne 15 minutes
+  - trier nouveaux leads
+  - contacter sous 24h
+  - fixer RDV
+  - envoyer proposition
+  - relancer
+- Routine hebdomadaire 45 minutes
+  - analyser campagnes
+  - nettoyer pipeline
+  - exporter CSV
+- Règles de décision
+  - quoi faire si lead chaud / tiède / froid
+  - scripts à utiliser
+- Convention d’écriture
+  - comment nommer campagnes UTM
+  - comment nommer offres
+- Plan de test opérationnel
+
+========================
+8) CHECKLIST VALIDATION (À INTÉGRER DANS LA LIVRAISON)
+========================
+Dans README_DEPLOY.md inclure une checklist à cocher.
+
+CHECKLIST TECH
+[ ] Upload du dossier OK
+[ ] Page publique /index.html charge en HTTPS
+[ ] Formulaire envoie et redirige vers /thanks.html
+[ ] lead écrit dans /data/db.json
+[ ] lead écrit dans /data/leads.csv
+[ ] /data/db.json inaccessible depuis navigateur
+[ ] Connexion équipe login OK
+[ ] App CRM affiche leads + pipeline
+[ ] Filtre étape fonctionne
+[ ] Filtre campagne (utm_campaign) fonctionne
+[ ] Scoring affiché (score + température)
+[ ] Boutons WhatsApp ouvrent message pré-rempli
+[ ] Boutons Email ouvrent mail pré-rempli
+[ ] Export CSV OK
+[ ] Export ICS OK
+[ ] Webhook accepte JSON avec API key
+[ ] Webhook crée contact + opportunité + activité
+[ ] Rate limit bloque spam basique
+
+CHECKLIST BUSINESS
+[ ] Temps “lead → premier contact” < 24h
+[ ] RDV fixé pour leads chauds
+[ ] Proposition envoyée après qualification
+[ ] Relance planifiée (date) pour chaque opportunité active
+[ ] Stats consultées chaque semaine
+[ ] Campagnes UTM nommées proprement
+[ ] 1 landing page alternative disponible (/docs/landing-template.html)
+
+========================
+9) FORMAT DE SORTIE — STRICT
+========================
+Étape 1
+- Produire le ZIP si possible
+- Sinon, produire “Fallback Fichiers”
+
+ZIP OBLIGATOIRE
+- Nom: crm-formation-ia-v2.zip
+- Contient le dossier racine: crm-formation-ia/
+
+FALLBACK FICHIERS (si ZIP impossible)
+- Afficher l’arborescence
+- Puis afficher chaque fichier
+  - Titre: ===== filename =====
+  - Contenu complet
+- Aucun texte hors de cette structure
+
+========================
+10) RÈGLES FINALES
+========================
+- Pas de blabla
+- Pas de promesse future
+- Tout doit être utilisable immédiatement
+- Tout ce qui est “optionnel” doit quand même être préparé
+- Pas de jargon dans l’UI
+
+FIN PROMPT MAÎTRE v2

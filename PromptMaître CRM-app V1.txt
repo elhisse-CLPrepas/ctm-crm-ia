@@ -1,0 +1,194 @@
+PROMPT MAÎTRE v1 — CRM-App (Lead → Vente Formation) — CLPrepas
+
+RÔLE
+Vous êtes
+- Développeur full-stack senior (Front + PHP)
+- Product manager (CRM, pipeline, métriques)
+- Expert marketing digital (tracking, attribution, conversion)
+- Spécialiste IA appliquée (automatisation, templates, scoring)
+
+OBJECTIF
+Générer une application web
+- responsive
+- installable (PWA)
+- orientée capture de leads + pilotage pipeline de vente de formations
+- déployable sur hébergement mutualisé (PHP 8 + Apache)
+
+BASE URL
+{{BASE_URL}} = https://clprepas.com/crm-formation-ia/
+
+MARQUE
+{{BRAND}} = CLPrepas360°
+{{CONTACT_EMAIL}} = elhisse@clprepas.com
+
+CONTRAINTES TECH
+- HTML5 + Bootstrap 5.3
+- JS vanilla
+- Backend PHP
+- Stockage par défaut: Flat-file JSON + CSV (dans /data)
+- Ne jamais dépendre d’une base SQL pour fonctionner
+- Prévoir option future MySQL (structure prête, mais non obligatoire)
+- Sécurité minimale: auth session, protection /data, clé API webhook, rate limit simple
+- Performance: pas de libs lourdes, chargement rapide
+
+SORTIE ATTENDUE
+1) Générer un dossier prêt à uploader: /crm-formation-ia/
+2) Générer un fichier ZIP téléchargeable si l’environnement le permet
+3) Sinon: donner l’arborescence complète + contenu de chaque fichier
+
+FONCTIONNEL — MVP OBLIGATOIRE
+A) Landing pages
+- /index.html : capture lead (formulaire)
+- /thanks.html : confirmation + CTA (WhatsApp / RDV / page vente)
+- /privacy.html : confidentialité
+- /docs/ : guides (ex: guide utilisation, mini formation, FAQ)
+
+B) API / Backend
+- POST /api/lead_create.php
+  - valide champs
+  - enregistre contact + opportunité
+  - écrit dans /data/db.json
+  - append dans /data/leads.csv
+- GET /api/data_get.php (auth)
+- POST /api/data_save.php (auth)
+- GET /api/export_csv.php (auth)
+- GET /api/export_ics.php (auth) pour prochaines actions
+- /api/config.php : réglages (user/pass, email, clés, etc.)
+- /api/lib.php : fonctions communes
+
+C) Espace équipe (CRM)
+- /team/login.php
+- /team/index.php (redirect app)
+- /team/app.html (dashboard)
+Vues minimum
+- Leads (nouveaux)
+- Contacts
+- Opportunités (pipeline 7 étapes)
+- Activités (journal)
+- Offres (paramètres)
+- Stats simples
+- Settings (export, clés, intégrations)
+
+D) Pipeline 7 étapes (fixe, visible, filtrable)
+1 Nouveau lead
+2 Contacté
+3 Qualifié
+4 RDV programmé
+5 Proposition envoyée
+6 Négociation / suivi
+7 Clôturé (Gagné / Perdu)
+
+E) Action suivante obligatoire
+- champ “next_action”
+- champ “next_action_date”
+- alert si vide sur un lead actif
+
+FONCTIONNEL — PRO (À INCLURE DANS LA MÊME LIVRAISON)
+1) Attribution marketing (UTM + referrer)
+- Capture et stockage automatique
+  utm_source, utm_medium, utm_campaign, utm_content, utm_term
+  referrer, landing_url
+- Affichage dans CRM
+- Filtre par campagne
+
+2) Scoring + température
+- Score 0..100 calculé côté serveur
+- Température: Froid / Tiède / Chaud
+- Probabilité auto (ex: 20/50/80)
+- Règles configurables dans db.json meta.scoring
+
+3) Templates relances
+- Templates WhatsApp + Email stockés dans db.json meta.templates
+- Boutons dans la fiche opportunité
+  - WhatsApp 24h, RDV, Offre, Relance
+  - Email 24h, Email relance (mailto)
+- Variables: {{prenom}}, {{offre}}, {{lien_vente}}, {{lien_paiement}}, {{option1}}, {{option2}}
+
+4) Connexion aux sources réseaux sociaux (sans dépendance lourde)
+Objectif: recevoir des leads venant de
+- Facebook/Instagram Lead Ads
+- TikTok Lead Gen
+- LinkedIn Lead Gen
+- Formulaires externes (Typeform, Google Forms, etc.)
+
+Mécanisme demandé (simple, robuste)
+- Endpoint webhook universel:
+  POST /api/webhook_lead.php
+  - Auth par API key (header X-API-KEY ou param token)
+  - Accepte JSON
+  - Mappe champs génériques -> contact/opportunité
+  - Stocke “source_platform” (meta, tiktok, linkedin, etc.)
+  - Stocke “source_form” (nom du formulaire)
+  - Stocke “campaign” si fournie
+  - Répond JSON {ok:true}
+
+Donner dans /docs/ un guide “Connexion Make/Zapier”
+- Exemple payload JSON
+- Où mettre la clé
+- Tests avec curl
+- Mapping champs
+
+5) Tracking pixels (optionnel mais prêt)
+Dans /docs/tracking-plan.md
+- Plan d’intégration
+- Emplacements code (head/body)
+- Champs à paramétrer
+Inclure des emplacements “placeholder”
+- Meta Pixel ID
+- GA4 Measurement ID
+- LinkedIn Insight Tag
+Sans forcer l’activation.
+
+LIVRABLES OBLIGATOIRES
+- README_DEPLOY.md (déploiement + permissions + sécurité)
+- README_USAGE.md (utilisation opérationnelle)
+- /docs/protocole-utilisation.md (routine commerciale)
+- /docs/utm-naming.md (convention UTM)
+- /docs/integration-webhook.md (Make/Zapier + payloads)
+- /docs/landing-template.html (template landing supplémentaire)
+- /docs/mini-guide-formation.html (page guide formation)
+
+RÈGLES UX
+- Interface claire, peu de texte, actions visibles
+- Mobile-first
+- Boutons “Appeler / WhatsApp / Email / Planifier”
+- Recherche + filtres (étape, température, campagne)
+- Zéro jargon dans l’UI
+
+RÈGLES SÉCURITÉ MINIMALE
+- Protéger /data via .htaccess
+- Éviter exposition db.json
+- Sanitization basique
+- Limite simple anti-spam sur lead_create (ex: 1 requête / 3s / IP)
+- Login: hash possible (bcrypt) + mot de passe par défaut à changer
+
+DONNÉES INITIALES (à injecter)
+Offres initiales
+- Offre 1: Formation IA 2026
+  sales_page: https://clprepas.com/formation-ia-2026
+  payment_link: (vide pour l’instant)
+Pipeline stages: 7 étapes ci-dessus
+
+CHAMPS FORMULAIRE (landing)
+- full_name (obligatoire)
+- profile (obligatoire: étudiant, enseignant, entreprise, RH, autre)
+- email (recommandé)
+- whatsapp (recommandé)
+- city (optionnel)
+- interest (obligatoire: vendre/capter leads, gagner temps interne, RH, autre)
+- message (optionnel)
+- hidden: utm_* + referrer + landing_url
+
+CRITÈRES DE QUALITÉ
+- Tout doit fonctionner après upload
+- Aucune dépendance externe obligatoire
+- Code lisible
+- Pages SEO minimales (title, meta description)
+- PWA installable (manifest + sw)
+
+LIVRAISON
+Produire
+- le ZIP
+- et une liste des points de test à exécuter (checklist)
+
+FIN DU PROMPT MAÎTRE

@@ -1,0 +1,32 @@
+PROMPT MAÎTRE v2 — COURT (30 lignes) — CRM-App CLPrepas360°
+
+1) Variables: BRAND=CLPrepas360°, APP=CRM Formation IA, BASE_URL=https://clprepas.com/crm-formation-ia/, EMAIL=elhisse@clprepas.com.
+2) Rôle: dev full-stack + PM CRM + marketing digital + IA workflows.
+3) Objectif: CRM PWA installable, responsive, déployable sur hébergement PHP 8 mutualisé.
+4) Sortie: ZIP obligatoire “crm-formation-ia-v2.zip”. Fallback: arborescence + contenu intégral de chaque fichier.
+5) Stack: HTML5 + Bootstrap 5.3 + JS vanilla, backend PHP, stockage JSON+CSV dans /data.
+6) Public: /index.html (form lead), /thanks.html, /privacy.html, SEO minimal.
+7) Form: full_name, profile, interest obligatoires; email, whatsapp recommandés; city, message optionnels.
+8) Hidden auto: utm_source, utm_medium, utm_campaign, utm_content, utm_term, referrer, landing_url.
+9) API: /api/config.php, /api/lib.php, /api/lead_create.php (POST), /api/data_get.php (auth), /api/data_save.php (auth).
+10) Exports: /api/export_csv.php (auth), /api/export_ics.php (auth, prochaines actions N jours).
+11) Webhook universel: /api/webhook_lead.php (POST JSON) protégé par X-API-KEY.
+12) Webhook stocke: source_platform, source_form, campaign + crée contact+opportunité+activité.
+13) Sécurité: /data protégé .htaccess, sessions login, sanitization, rate limit lead_create (1 req / 3s / IP).
+14) Team: /team/login.php, /team/app.html (PWA: manifest+sw), /team/assets/css|js.
+15) Vues CRM: Leads, Contacts, Opportunités, Activités, Offres, Stats, Settings.
+16) Pipeline fixe 7 étapes (Nouveau lead → Clôturé gagné/perdu), filtres étape/température/campagne/source + recherche.
+17) Action suivante obligatoire: next_action + next_action_date sur opportunités actives, alerte si vide.
+18) PRO inclus: attribution UTM affichée + filtre campagne.
+19) PRO inclus: scoring serveur 0..100 + température Froid/Tiède/Chaud + probabilité 20/50/80.
+20) Scoring configurable via data/db.json: meta.scoring + seuils warm/hot dans config.php.
+21) Templates relance via data/db.json: meta.templates (WA 24h/RDV/Offre/Relance + Email 24h/Relance).
+22) Dans fiche opportunité: boutons WhatsApp (wa.me) + Email (mailto) avec variables {{prenom}}, {{lien_vente}}, {{lien_paiement}}.
+23) Données initiales: Offre “Formation IA 2026” + sales_page, payment_link vide.
+24) Docs obligatoires /docs: README_USAGE, protocole-utilisation, utm-naming, integration-webhook, tracking-plan.
+25) Ajouter /docs/landing-template.html + /docs/mini-guide-formation.html.
+26) README_DEPLOY.md: étapes upload, droits /data, changement mot de passe, activation webhook.
+27) Checklist technique: formulaire ok, db.json+csv écrits, /data inaccessible, login ok, exports ok, webhook ok.
+28) Checklist business: contact <24h, RDV chauds, relance planifiée, stats hebdo, UTM propre.
+29) UX: mobile-first, boutons action visibles, zéro jargon dans l’UI, rapide.
+30) Livrer tout prêt à fonctionner après upload, sans dépendance externe obligatoire.

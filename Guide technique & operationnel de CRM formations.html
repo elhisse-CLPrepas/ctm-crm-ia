@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="fr" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM Formations - Guide Complet Technique & Opérationnel</title>
+    <meta name="description" content="Guide pratique du CRM pour formateurs : de la version simple au système scalable. Explications techniques en langage opérationnel.">
+    <meta name="author" content="Expert CRM Formations">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #2563eb;
+            --secondary-blue: #1d4ed8;
+            --accent-teal: #0d9488;
+            --accent-amber: #f59e0b;
+            --accent-purple: #7c3aed;
+            --accent-rose: #e11d48;
+            --light-bg: #f8fafc;
+            --dark-text: #1e293b;
+            --medium-text: #475569;
+            --light-text: #64748b;
+            --success-green: #10b981;
+            --warning-orange: #f97316;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Manrope', sans-serif;
+            color: var(--dark-text);
+            line-height: 1.7;
+            background-color: var(--light-bg);
+            padding-top: 76px;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+        }
+        
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            color: var(--primary-blue) !important;
+            font-size: 1.5rem;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            color: var(--medium-text) !important;
+            padding: 0.5rem 1rem !important;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-blue) !important;
+            background-color: rgba(37, 99, 235, 0.08);
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #1e3a8a 0%, var(--primary-blue) 100%);
+            color: white;
+            padding: 5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%233b82f6' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+        
+        .section-title {
+            color: var(--dark-text);
+            padding-bottom: 1rem;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--accent-teal));
+            border-radius: 3px;
+        }
+        
+        .section-subtitle {
+            color: var(--medium-text);
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            max-width: 800px;
+        }
+        
+        .card {
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            background: white;
+            height: 100%;
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary-blue);
+        }
+        
+        .card-header {
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            border-radius: 16px 16px 0 0 !important;
+            padding: 1.5rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 0.3px;
+        }
+        
+        .badge-mvp {
+            background: linear-gradient(135deg, #10b981, #34d399);
+            color: white;
+        }
+        
+        .badge-simple {
+            background: linear-gradient(135deg, #3b82f6, #60a5fa);
+            color: white;
+        }
+        
+        .badge-scale {
+            background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+            color: white;
+        }
+        
+        .point-card {
+            border-left: 5px solid;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .point-card-strong {
+            border-left-color: var(--success-green);
+            border-top: 1px solid #d1fae5;
+        }
+        
+        .point-card-improve {
+            border-left-color: var(--accent-purple);
+            border-top: 1px solid #ede9fe;
+        }
+        
+        .icon-container {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+        
+        .icon-blue {
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            color: var(--primary-blue);
+        }
+        
+        .icon-teal {
+            background: linear-gradient(135deg, #ccfbf1, #99f6e4);
+            color: var(--accent-teal);
+        }
+        
+        .icon-amber {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            color: var(--accent-amber);
+        }
+        
+        .icon-purple {
+            background: linear-gradient(135deg, #ede9fe, #ddd6fe);
+            color: var(--accent-purple);
+        }
+        
+        .icon-rose {
+            background: linear-gradient(135deg, #ffe4e6, #fecdd3);
+            color: var(--accent-rose);
+        }
+        
+        .phase-card {
+            padding: 2rem;
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+        }
+        
+        .phase-1 {
+            background: linear-gradient(135deg, #dbeafe, #eff6ff);
+            border: 1px solid #bfdbfe;
+        }
+        
+        .phase-2 {
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            border: 1px solid #bae6fd;
+        }
+        
+        .phase-3 {
+            background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+            border: 1px solid #ddd6fe;
+        }
+        
+        .phase-number {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 4rem;
+            font-weight: 800;
+            color: rgba(0, 0, 0, 0.05);
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        
+        .comparison-table th {
+            background: var(--primary-blue);
+            color: white;
+            padding: 1.2rem;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .comparison-table td {
+            padding: 1.2rem;
+            border-bottom: 1px solid #e2e8f0;
+            background: white;
+        }
+        
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .comparison-table tr:hover td {
+            background-color: #f8fafc;
+        }
+        
+        .highlight-box {
+            padding: 2rem;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border: 1px solid #fcd34d;
+            margin: 2rem 0;
+        }
+        
+        .checkmark {
+            color: var(--success-green);
+            font-weight: bold;
+        }
+        
+        .warning {
+            color: var(--warning-orange);
+            font-weight: bold;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            border: none;
+            padding: 0.75rem 1.75rem;
+            font-weight: 600;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+        }
+        
+        .btn-outline-primary {
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+            padding: 0.75rem 1.75rem;
+            font-weight: 600;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--primary-blue);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #1e293b, #334155);
+            color: white;
+            padding: 4rem 0 2rem;
+            margin-top: 4rem;
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-purple));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .glossary-term {
+            background: #f1f5f9;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-family: 'Inter', monospace;
+            font-size: 0.9rem;
+            color: var(--dark-text);
+        }
+        
+        .lead-question {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            margin: 2rem 0;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding-top: 66px;
+            }
+            
+            .hero-section {
+                padding: 3rem 0;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .phase-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-diagram-3-fill me-2"></i>CRM Formations Pro
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#niveau">Niveau Actuel</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#points-forts">Points Forts</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#ameliorations">Améliorations</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#phases">Phases de Déploiement</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#question">Question Clé</a>
+                    </li>
+                    <li class="nav-item ms-2">
+                        <a class="btn btn-primary" href="#recommandation">Recommandation</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container position-relative">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold mb-4">Guide Technique & Opérationnel du CRM Formations</h1>
+                    <p class="lead mb-4 fs-5 opacity-90">Traduction des concepts techniques en langage opérationnel pour votre activité de formation</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <span class="status-badge badge-mvp"><i class="bi bi-check-circle me-2"></i>MVP Solide</span>
+                        <span class="status-badge badge-simple"><i class="bi bi-person-standing me-2"></i>Solo ou Petite Équipe</span>
+                        <span class="status-badge badge-scale"><i class="bi bi-rocket-takeoff me-2"></i>Scalable sur Demande</span>
+                    </div>
+                </div>
+                <div class="col-lg-4 d-none d-lg-block">
+                    <div class="text-center">
+                        <i class="bi bi-cpu" style="font-size: 10rem; opacity: 0.8;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Introduction -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <div class="d-flex">
+                                <div class="icon-container icon-blue me-4 flex-shrink-0">
+                                    <i class="bi bi-translate fs-3"></i>
+                                </div>
+                                <div>
+                                    <h4 class="mb-3">Explications en Langage Opérationnel</h4>
+                                    <p class="mb-0">Ce guide traduit les termes techniques en concepts concrets pour votre activité. Comprenez exactement ce que signifie chaque fonctionnalité et comment elle impacte votre travail au quotidien.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Niveau Actuel -->
+    <section id="niveau" class="py-5">
+        <div class="container">
+            <h2 class="section-title">🎯 Niveau Actuel de Votre CRM</h2>
+            <p class="section-subtitle">Ce que vous avez aujourd'hui et ce que ça signifie concrètement pour votre activité</p>
+            
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-header d-flex align-items-center">
+                            <div class="icon-container icon-teal me-3">
+                                <i class="bi bi-rocket fs-4"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-0">MVP Solide</h5>
+                                <small class="text-muted">Produit Minimal Viable</small>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="text-teal mb-3">Traduction opérationnelle :</h6>
+                            <p>Vous avez une <strong>version simple mais complète</strong> pour commencer à vendre et tester immédiatement.</p>
+                            
+                            <h6 class="mt-4 mb-2">En pratique, vous pouvez déjà :</h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="bi bi-check-circle-fill checkmark me-2"></i>Capter des leads (prospects)</li>
+                                <li class="mb-2"><i class="bi bi-check-circle-fill checkmark me-2"></i>Les suivre dans le pipeline</li>
+                                <li class="mb-2"><i class="bi bi-check-circle-fill checkmark me-2"></i>Relancer aux bonnes dates</li>
+                                <li class="mb-2"><i class="bi bi-check-circle-fill checkmark me-2"></i>Exporter vos données</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-header d-flex align-items-center">
+                            <div class="icon-container icon-amber me-3">
+                                <i class="bi bi-cloud-upload fs-4"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-0">Déploiement Simple</h5>
+                                <small class="text-muted">Hébergement direct</small>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="text-amber mb-3">Traduction opérationnelle :</h6>
+                            <p>Vous uploadez le dossier sur votre serveur et ça marche sans outils externes complexes.</p>
+                            
+                            <h6 class="mt-4 mb-2">Pas besoin de :</h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="bi bi-x-circle warning me-2"></i>Base de données MySQL</li>
+                                <li class="mb-2"><i class="bi bi-x-circle warning me-2"></i>Serveur Node.js</li>
+                                <li class="mb-2"><i class="bi bi-x-circle warning me-2"></i>Services payants externes</li>
+                                <li class="mb-2"><i class="bi bi-x-circle warning me-2"></i>Configuration complexe</li>
+                            </ul>
+                            
+                            <div class="mt-3 p-3 rounded" style="background-color: #fffbeb;">
+                                <small><i class="bi bi-info-circle text-amber me-1"></i> <strong>Exemple :</strong> Téléchargez sur OVH, Hostinger ou Infomaniak et c'est opérationnel.</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-header d-flex align-items-center">
+                            <div class="icon-container icon-purple me-3">
+                                <i class="bi bi-people fs-4"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-0">Pour Solo ou Petite Équipe</h5>
+                                <small class="text-muted">1 à 5 personnes</small>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="text-purple mb-3">Traduction opérationnelle :</h6>
+                            <p>Parfait si vous êtes seul ou avec 1-2 assistants. Toute l'équipe utilise le même compte.</p>
+                            
+                            <h6 class="mt-4 mb-2">Avantages pour vous :</h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="bi bi-check-circle-fill checkmark me-2"></i>Simple à gérer</li>
+                                <li class="mb-2"><i class="bi bi-check-circle-fill checkmark me-2"></i>Pas de gestion complexe des accès</li>
+                                <li class="mb-2"><i class="bi bi-check-circle-fill checkmark me-2"></i>Tout le monde voit les mêmes données</li>
+                                <li class="mb-2"><i class="bi bi-check-circle-fill checkmark me-2"></i>Formation rapide pour nouveaux membres</li>
+                            </ul>
+                            
+                            <div class="mt-3 p-3 rounded" style="background-color: #f5f3ff;">
+                                <small><i class="bi bi-lightbulb text-purple me-1"></i> <strong>Idéal pour :</strong> Formateur indépendant + 1 assistant commercial.</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Points Forts -->
+    <section id="points-forts" class="py-5 bg-white">
+        <div class="container">
+            <h2 class="section-title">✅ Vos Points Forts (Ce Que Vous Avez Déjà)</h2>
+            <p class="section-subtitle">Les fonctionnalités qui fonctionnent déjà et leur valeur concrète</p>
+            
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="point-card point-card-strong">
+                        <div class="d-flex align-items-start mb-3">
+                            <div class="icon-container icon-teal me-3 flex-shrink-0">
+                                <i class="bi bi-funnel fs-4"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-2">1. Pipeline Clair - 7 Étapes</h5>
+                                <p class="text-muted mb-0">Traduction : Vous avez un <strong>parcours client</strong> bien défini</p>
+                            </div>
+                        </div>
+                        <p>Chaque prospect suit le même chemin logique :</p>
+                        <div class="d-flex flex-wrap gap-2 mb-3">
+                            <span class="badge bg-primary bg-opacity-10 text-primary">Nouveau Lead</span>
+                            <span class="badge bg-primary bg-opacity-10 text-primary">Contacté</span>
+                            <span class="badge bg-primary bg-opacity-10 text-primary">Qualifié</span>
+                            <span class="badge bg-primary bg-opacity-10 text-primary">RDV Fixé</span>
+                            <span class="badge bg-primary bg-opacity-10 text-primary">Offre Envoyée</span>
+                            <span class="badge bg-primary bg-opacity-10 text-primary">Négociation</span>
+                            <span class="badge bg-success bg-opacity-10 text-success">Gagné</span>
+                        </div>
+                        <div class="alert alert-success border-0 py-2 px-3" style="background-color: #d1fae5;">
+                            <small><i class="bi bi-check-circle me-1"></i> <strong>Avantage :</strong> Vous savez toujours où en est chaque prospect</small>
+                        </div>
+                    </div>
+                    
+                    <div class="point-card point-card-strong">
+                        <div class="d-flex align-items-start mb-3">
+                            <div class="icon-container icon-blue me-3 flex-shrink-0">
+                                <i class="bi bi-calendar-check fs-4"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-2">2. Action Suivante Obligatoire</h5>
+                                <p class="text-muted mb-0">Traduction : <strong>Jamais de prospect sans prochaine action</strong></p>
+                            </div>
+                        </div>
+                        <p>Pour chaque opportunité, vous notez systématiquement :</p>
+                        <ul>
+                            <li><strong>Ce qu'il faut faire :</strong> Appeler, envoyer un email, relancer WhatsApp</li>
+                            <li><strong>Quand le faire :</strong> Date et heure précises</li>
+                        </ul>
+                        <div class="alert alert-success border-0 py-2 px-3" style="background-color: #d1fae5;">
+                            <small><i class="bi bi-check-circle me-1"></i> <strong>Avantage :</strong> Vous ne perdez plus de prospects par oubli</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="point-card point-card-strong">
+                        <div class="d-flex align-items-start mb-3">
+                            <div class="icon-container icon-amber me-3 flex-shrink-0">
+                                <i class="bi bi-speedometer2 fs-4"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-2">3. Vitesse - Flat-file JSON</h5>
+                                <p class="text-muted mb-0">Traduction : <strong>Données dans un fichier simple</strong></p>
+                            </div>
+                        </div>
+                        <p>Au lieu d'une base de données complexe (MySQL), vos données sont stockées dans un simple fichier <span class="glossary-term">db.json</span></p>
+                        
+                        <h6 class="mt-3 mb-2">Avantages concrets :</h6>
+                        <ul>
+                            <li><strong>Installation en 2 minutes</strong> (pas de configuration MySQL)</li>
+                            <li>Vous pouvez ouvrir et lire le fichier directement</li>
+                            <li>Pas de serveur de base de données à maintenir</li>
+                        </ul>
+                        
+                        <div class="alert alert-info border-0 py-2 px-3 mt-3" style="background-color: #dbeafe;">
+                            <small><i class="bi bi-info-circle me-1"></i> <strong>Parfait pour :</strong> 10-50 leads par semaine</small>
+                        </div>
+                    </div>
+                    
+                    <div class="point-card point-card-strong">
+                        <div class="d-flex align-items-start mb-3">
+                            <div class="icon-container icon-purple me-3 flex-shrink-0">
+                                <i class="bi bi-chat-left-text fs-4"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-2">4. Scripts WhatsApp/Email Intégrés</h5>
+                                <p class="text-muted mb-0">Traduction : <strong>Messages prêts à envoyer en 1 clic</strong></p>
+                            </div>
+                        </div>
+                        <p>Dans une fiche prospect, vous avez des boutons qui :</p>
+                        <ul>
+                            <li><strong>Ouvrent WhatsApp</strong> avec un message déjà écrit</li>
+                            <li><strong>Ouvrent votre client email</strong> avec sujet + contenu prêts</li>
+                        </ul>
+                        
+                        <div class="row mt-3">
+                            <div class="col-6">
+                                <div class="card border border-success border-2">
+                                    <div class="card-body py-2">
+                                        <small class="text-success"><i class="bi bi-whatsapp me-1"></i> <strong>Gain de temps :</strong> 30 secondes par message</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="card border border-primary border-2">
+                                    <div class="card-body py-2">
+                                        <small class="text-primary"><i class="bi bi-envelope me-1"></i> <strong>Cohérence :</strong> Même message pour tous</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Points à Améliorer -->
+    <section id="ameliorations" class="py-5">
+        <div class="container">
+            <h2 class="section-title">🚀 Points à Améliorer (Quand Vous Grandirez)</h2>
+            <p class="section-subtitle">Les évolutions à prévoir pour passer à l'échelle supérieure</p>
+            
+            <div class="row mb-5">
+                <div class="col-12">
+                    <div class="highlight-box">
+                        <div class="d-flex align-items-center">
+                            <div class="icon-container icon-amber me-4 flex-shrink-0">
+                                <i class="bi bi-graph-up-arrow fs-3"></i>
+                            </div>
+                            <div>
+                                <h4 class="mb-2">Quand penser à ces améliorations ?</h4>
+                                <p class="mb-0">Quand vous atteindrez <strong>100+ leads par semaine</strong> ou que vous aurez <strong>plusieurs commerciaux</strong> dans votre équipe.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-header bg-white">
+                            <h5 class="mb-0"><i class="bi bi-people-fill text-purple me-2"></i> Multi-utilisateurs</h5>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="text-purple mb-3">Problème actuel :</h6>
+                            <p>Tout le monde voit tout. Pas de contrôle d'accès.</p>
+                            
+                            <h6 class="mt-4 mb-2">Solution future :</h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="bi bi-person-badge text-purple me-2"></i> <strong>Admin :</strong> Voir et modifier tout</li>
+                                <li class="mb-2"><i class="bi bi-person text-purple me-2"></i> <strong>Commercial :</strong> Voir seulement ses prospects</li>
+                                <li class="mb-2"><i class="bi bi-person-plus text-purple me-2"></i> <strong>Assistant :</strong> Ajouter des leads seulement</li>
+                            </ul>
+                            
+                            <div class="mt-3 p-3 rounded" style="background-color: #f5f3ff;">
+                                <small><i class="bi bi-calendar-event text-purple me-1"></i> <strong>Quand :</strong> Dès que vous avez 2+ personnes</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-header bg-white">
+                            <h5 class="mb-0"><i class="bi bi-journal-text text-rose me-2"></i> Journal d'Audit Complet</h5>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="text-rose mb-3">Problème actuel :</h6>
+                            <p>Si quelqu'un modifie une donnée, on ne sait pas qui a fait le changement.</p>
+                            
+                            <h6 class="mt-4 mb-2">Solution future :</h6>
+                            <p>Historique détaillé de chaque modification :</p>
+                            <ul class="list-unstyled">
+                                <li class="mb-1"><i class="bi bi-clock-history text-rose me-2"></i> "Karim a changé le prix le 15/03 à 14h30"</li>
+                                <li class="mb-1"><i class="bi bi-clock-history text-rose me-2"></i> "Youssef a déplacé le prospect en 'Gagné' le 16/03"</li>
+                                <li><i class="bi bi-clock-history text-rose me-2"></i> "Sarah a ajouté une note le 17/03"</li>
+                            </ul>
+                            
+                            <div class="mt-3 p-3 rounded" style="background-color: #fff1f2;">
+                                <small><i class="bi bi-shield-check text-rose me-1"></i> <strong>Utile pour :</strong> Équipes de 3+ personnes</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-header bg-white">
+                            <h5 class="mb-0"><i class="bi bi-send-check text-teal me-2"></i> Envoi Automatique API</h5>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="text-teal mb-3">Aujourd'hui :</h6>
+                            <p>Vous cliquez sur "Envoyer" pour chaque message individuellement.</p>
+                            
+                            <h6 class="mt-4 mb-2">Demain (automatisé) :</h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="bi bi-envelope-check text-teal me-2"></i> <strong>Email automatique</strong> après inscription webinar</li>
+                                <li class="mb-2"><i class="bi bi-whatsapp text-teal me-2"></i> <strong>Relance automatique</strong> J+2 si pas de réponse</li>
+                                <li><i class="bi bi-chat-heart text-teal me-2"></i> <strong>Message de bienvenue</strong> après paiement</li>
+                            </ul>
+                            
+                            <div class="mt-3 p-3 rounded" style="background-color: #f0fdfa;">
+                                <small><i class="bi bi-robot text-teal me-1"></i> <strong>Quand :</strong> Dès que vous avez trop de messages manuels</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="mb-4"><i class="bi bi-bar-chart-line text-primary me-2"></i> Tableau de Bord Campagnes (Analyse Avancée)</h5>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <h6 class="text-primary">Aujourd'hui :</h6>
+                                    <p>Vous savez d'où viennent les leads.</p>
+                                </div>
+                                <div class="col-md-8">
+                                    <h6 class="text-primary">Demain (analyse rentabilité) :</h6>
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="card border border-primary border-1 h-100">
+                                                <div class="card-body">
+                                                    <h6 class="text-primary">CPL</h6>
+                                                    <p class="small mb-0">Coût Par Lead<br><strong>Ex : 10€ par lead Facebook</strong></p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="card border border-success border-1 h-100">
+                                                <div class="card-body">
+                                                    <h6 class="text-success">Taux de RDV</h6>
+                                                    <p class="small mb-0">% de leads qui prennent RDV<br><strong>Ex : 25% sur Instagram</strong></p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="card border border-warning border-1 h-100">
+                                                <div class="card-body">
+                                                    <h6 class="text-warning">Taux d'Achat</h6>
+                                                    <p class="small mb-0">% de leads qui achètent<br><strong>Ex : 12% sur Email</strong></p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mt-3">
+                                        <p class="mb-0"><strong>Conclusion pratique :</strong> Vous investissez là où ça rapporte le plus.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Phases de Déploiement -->
+    <section id="phases" class="py-5 bg-white">
+        <div class="container">
+            <h2 class="section-title">📊 Phases de Déploiement Recommandées</h2>
+            <p class="section-subtitle">Plan d'évolution adapté à votre croissance réelle</p>
+            
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="phase-card phase-1">
+                        <div class="phase-number">1</div>
+                        <h4 class="mb-3">Phase 1 : Lancement</h4>
+                        <p class="text-muted mb-3"><strong>Semaines 1 à 8</strong></p>
+                        
+                        <h6 class="mb-2">Actions :</h6>
+                        <ul>
+                            <li class="mb-2"><strong>Utilisez la version actuelle</strong> (JSON simple)</li>
+                            <li class="mb-2"><strong>Cible :</strong> 10-20 leads par semaine</li>
+                            <li class="mb-2"><strong>Priorité :</strong> Valider votre offre, trouver votre discours</li>
+                            <li><strong>Ne vous préoccupez pas</strong> de la technique avancée</li>
+                        </ul>
+                        
+                        <div class="mt-4">
+                            <span class="badge bg-primary bg-opacity-20 text-primary">Parfait pour débuter</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="phase-card phase-2">
+                        <div class="phase-number">2</div>
+                        <h4 class="mb-3">Phase 2 : Croissance</h4>
+                        <p class="text-muted mb-3"><strong>Semaines 9 à 16</strong></p>
+                        
+                        <h6 class="mb-2">Conditions :</h6>
+                        <p>Si vous dépassez <strong>30 leads/semaine</strong> régulièrement</p>
+                        
+                        <h6 class="mt-3 mb-2">Évolutions :</h6>
+                        <ul>
+                            <li class="mb-2"><strong>Ajoutez MySQL</strong> (1 jour de travail technique)</li>
+                            <li><strong>Ajoutez automatisations emails</strong> (relances automatiques)</li>
+                        </ul>
+                        
+                        <div class="mt-4">
+                            <span class="badge bg-teal bg-opacity-20 text-teal">Préparation scale</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="phase-card phase-3">
+                        <div class="phase-number">3</div>
+                        <h4 class="mb-3">Phase 3 : Scale</h4>
+                        <p class="text-muted mb-3"><strong>À partir de la semaine 17</strong></p>
+                        
+                        <h6 class="mb-2">Conditions :</h6>
+                        <ul>
+                            <li class="mb-1">Vous avez <strong>2+ commerciaux</strong></li>
+                            <li>Vous dépassez <strong>100 leads/semaine</strong></li>
+                        </ul>
+                        
+                        <h6 class="mt-3 mb-2">Évolutions complètes :</h6>
+                        <ul>
+                            <li class="mb-1">Multi-utilisateurs avec rôles</li>
+                            <li class="mb-1">Journal d'audit complet</li>
+                            <li>Tableau de bord campagnes</li>
+                        </ul>
+                        
+                        <div class="mt-4">
+                            <span class="badge bg-purple bg-opacity-20 text-purple">Niveau entreprise</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-12">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="mb-4 text-center"><i class="bi bi-table text-primary me-2"></i> Tableau Comparatif des Options de Stockage</h5>
+                            
+                            <div class="table-responsive">
+                                <table class="comparison-table">
+                                    <thead>
+                                        <tr>
+                                            <th style="width: 30%;">Critère</th>
+                                            <th style="width: 35%;">Fichier JSON (Actuel)</th>
+                                            <th style="width: 35%;">Base MySQL (Futur)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Complexité installation</strong></td>
+                                            <td><i class="bi bi-check-circle-fill checkmark me-1"></i> Très simple (2 min)</td>
+                                            <td><i class="bi bi-gear warning me-1"></i> Moyenne (30 min)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Maintenance</strong></td>
+                                            <td><i class="bi bi-check-circle-fill checkmark me-1"></i> Aucune</td>
+                                            <td><i class="bi bi-tools warning me-1"></i> Sauvegardes nécessaires</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Performance</strong></td>
+                                            <td><i class="bi bi-check-circle-fill checkmark me-1"></i> Excellente (jusqu'à 200 leads)</td>
+                                            <td><i class="bi bi-check-circle-fill checkmark me-1"></i> Excellente (1000+ leads)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Sécurité données</strong></td>
+                                            <td><i class="bi bi-exclamation-triangle warning me-1"></i> Risque si fichier corrompu</td>
+                                            <td><i class="bi bi-check-circle-fill checkmark me-1"></i> Haute (sauvegarde auto)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Multi-utilisateurs</strong></td>
+                                            <td><i class="bi bi-x-circle text-danger me-1"></i> Limité (accès simultané)</td>
+                                            <td><i class="bi bi-check-circle-fill checkmark me-1"></i> Parfait pour équipes</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Question Clé -->
+    <section id="question" class="py-5">
+        <div class="container">
+            <h2 class="section-title">🎯 Question Clé pour Votre Planning</h2>
+            <p class="section-subtitle">Votre réponse détermine la stratégie technique à adopter</p>
+            
+            <div class="lead-question">
+                <div class="row align-items-center">
+                    <div class="col-lg-8">
+                        <h4 class="mb-3">Combien de leads pensez-vous avoir par semaine dans :</h4>
+                        
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <div class="card text-center h-100">
+                                    <div class="card-body">
+                                        <h5 class="text-primary">1 mois</h5>
+                                        <div class="mt-3">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="leads1mois" id="mois10">
+                                                <label class="form-check-label" for="mois10">10 leads/semaine</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="leads1mois" id="mois30">
+                                                <label class="form-check-label" for="mois30">30 leads/semaine</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="leads1mois" id="mois50">
+                                                <label class="form-check-label" for="mois50">50+ leads/semaine</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <div class="card text-center h-100">
+                                    <div class="card-body">
+                                        <h5 class="text-primary">3 mois</h5>
+                                        <div class="mt-3">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="leads3mois" id="mois3-30">
+                                                <label class="form-check-label" for="mois3-30">30 leads/semaine</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="leads3mois" id="mois3-100">
+                                                <label class="form-check-label" for="mois3-100">100 leads/semaine</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="leads3mois" id="mois3-200">
+                                                <label class="form-check-label" for="mois3-200">200+ leads/semaine</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <div class="card text-center h-100">
+                                    <div class="card-body">
+                                        <h5 class="text-primary">6 mois</h5>
+                                        <div class="mt-3">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="leads6mois" id="mois6-50">
+                                                <label class="form-check-label" for="mois6-50">50 leads/semaine</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="leads6mois" id="mois6-200">
+                                                <label class="form-check-label" for="mois6-200">200 leads/semaine</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="leads6mois" id="mois6-500">
+                                                <label class="form-check-label" for="mois6-500">500+ leads/semaine</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4">
+                        <div class="text-center p-4">
+                            <i class="bi bi-question-circle text-primary mb-3" style="font-size: 4rem;"></i>
+                            <h5 class="mb-3">Votre réponse détermine :</h5>
+                            <p class="mb-0">Si vous restez sur la version simple ou si vous devez planifier l'upgrade technique immédiatement.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recommandation Finale -->
+    <section id="recommandation" class="py-5 bg-white">
+        <div class="container">
+            <h2 class="section-title">💡 Recommandation Finale</h2>
+            
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="card border-0 shadow-lg">
+                        <div class="card-body p-5">
+                            <div class="text-center mb-4">
+                                <div class="icon-container icon-blue mx-auto mb-3">
+                                    <i class="bi bi-lightbulb fs-2"></i>
+                                </div>
+                                <h3 class="mb-3">Le Plus Important pour Vous Maintenant</h3>
+                            </div>
+                            
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <div class="d-flex">
+                                        <div class="icon-container icon-teal me-3 flex-shrink-0">
+                                            <i class="bi bi-check-lg"></i>
+                                        </div>
+                                        <div>
+                                            <h5>1. Ne vous noyez pas dans la technique</h5>
+                                            <p class="text-muted">Concentrez-vous sur la vente, pas sur l'outil.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="d-flex">
+                                        <div class="icon-container icon-amber me-3 flex-shrink-0">
+                                            <i class="bi bi-tools"></i>
+                                        </div>
+                                        <div>
+                                            <h5>2. Utilisez ce que vous avez</h5>
+                                            <p class="text-muted">Votre CRM actuel fonctionne très bien.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="d-flex">
+                                        <div class="icon-container icon-purple me-3 flex-shrink-0">
+                                            <i class="bi bi-cash-stack"></i>
+                                        </div>
+                                        <div>
+                                            <h5>3. Concentrez-vous sur la vente</h5>
+                                            <p class="text-muted">C'est ce qui fait rentrer l'argent.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="d-flex">
+                                        <div class="icon-container icon-rose me-3 flex-shrink-0">
+                                            <i class="bi bi-graph-up"></i>
+                                        </div>
+                                        <div>
+                                            <h5>4. La technique suivra</h5>
+                                            <p class="text-muted">Quand vous aurez le volume.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-5 pt-4 border-top">
+                                <div class="alert alert-info border-0" style="background-color: #e0f2fe;">
+                                    <h5 class="alert-heading"><i class="bi bi-exclamation-circle me-2"></i>Rappel Important</h5>
+                                    <p class="mb-0">Beaucoup de formateurs réussissent avec un simple Excel. Votre CRM actuel est déjà <strong>10x plus avancé</strong> que ce que la majorité utilise. Votre priorité aujourd'hui : tester votre offre avec 10-20 premiers clients. Le CRM est prêt à vous servir.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="text-center mt-4">
+                                <a href="#niveau" class="btn btn-primary btn-lg px-5">
+                                    <i class="bi bi-play-circle me-2"></i>Commencer avec Votre CRM
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-5">
+                    <h4 class="text-white mb-4"><i class="bi bi-diagram-3-fill me-2"></i>CRM Formations Pro</h4>
+                    <p class="text-light opacity-75 mb-4">Guide technique et opérationnel pour formateurs. De la version simple au système scalable.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-light opacity-75"><i class="bi bi-twitter fs-5"></i></a>
+                        <a href="#" class="text-light opacity-75"><i class="bi bi-linkedin fs-5"></i></a>
+                        <a href="#" class="text-light opacity-75"><i class="bi bi-facebook fs-5"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-5">
+                    <h5 class="text-white mb-4">Navigation</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#niveau" class="text-light opacity-75 text-decoration-none">Niveau Actuel</a></li>
+                        <li class="mb-2"><a href="#points-forts" class="text-light opacity-75 text-decoration-none">Points Forts</a></li>
+                        <li class="mb-2"><a href="#ameliorations" class="text-light opacity-75 text-decoration-none">Améliorations</a></li>
+                        <li class="mb-2"><a href="#phases" class="text-light opacity-75 text-decoration-none">Phases</a></li>
+                        <li><a href="#question" class="text-light opacity-75 text-decoration-none">Question Clé</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-5">
+                    <h5 class="text-white mb-4">Termes Techniques</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><span class="text-light opacity-75">MVP = Produit Minimal Viable</span></li>
+                        <li class="mb-2"><span class="text-light opacity-75">JSON = Fichier données simple</span></li>
+                        <li class="mb-2"><span class="text-light opacity-75">MySQL = Base données avancée</span></li>
+                        <li><span class="text-light opacity-75">API = Communication automatique</span></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-5">
+                    <h5 class="text-white mb-4">État Recommandé</h5>
+                    <div class="card bg-dark border-0">
+                        <div class="card-body">
+                            <h6 class="text-white">Pour débuter :</h6>
+                            <p class="text-light opacity-75 small mb-0">Version JSON actuelle<br>10-50 leads/semaine<br>1-2 personnes</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-light opacity-25 my-5">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="text-light opacity-75 mb-0">© 2023 CRM Formations Pro. Guide technique opérationnel.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="text-light opacity-75 mb-0">Conçu pour les formateurs qui veulent scaler intelligemment.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top" id="backToTop">
+        <i class="bi bi-chevron-up"></i>
+    </a>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Back to top button
+        const backToTopButton = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('visible');
+            } else {
+                backToTopButton.classList.remove('visible');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Update active nav link
+                    document.querySelectorAll('.nav-link').forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // Close mobile navbar if open
+                    const navbarToggler = document.querySelector('.navbar-toggler');
+                    const navbarCollapse = document.querySelector('.navbar-collapse');
+                    if (navbarCollapse.classList.contains('show')) {
+                        navbarToggler.click();
+                    }
+                }
+            });
+        });
+        
+        // Update active nav link on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const scrollPosition = window.scrollY + 100;
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                const sectionId = section.getAttribute('id');
+                
+                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                    document.querySelectorAll('.nav-link').forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${sectionId}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        });
+        
+        // Simulate lead selection
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const card = this.closest('.card');
+                document.querySelectorAll('.card').forEach(c => {
+                    c.classList.remove('border-primary', 'shadow-sm');
+                });
+                card.classList.add('border-primary', 'shadow-sm');
+                
+                // Show recommendation based on selection
+                if (this.id === 'mois6-500' || this.id === 'mois3-200') {
+                    showRecommendation('scale');
+                } else if (this.id === 'mois6-200' || this.id === 'mois3-100') {
+                    showRecommendation('growth');
+                } else {
+                    showRecommendation('startup');
+                }
+            });
+        });
+        
+        function showRecommendation(type) {
+            let message = '';
+            
+            switch(type) {
+                case 'scale':
+                    message = '💡 <strong>Recommandation :</strong> Passez directement à MySQL et prévoyez les automatisations.';
+                    break;
+                case 'growth':
+                    message = '💡 <strong>Recommandation :</strong> Restez sur JSON pour 2-3 mois, puis prévoyez MySQL.';
+                    break;
+                case 'startup':
+                    message = '💡 <strong>Recommandation :</strong> Parfait pour la version JSON actuelle. Concentrez-vous sur la vente !';
+                    break;
+            }
+            
+            // Remove existing recommendation
+            const existing = document.querySelector('.lead-recommendation');
+            if (existing) existing.remove();
+            
+            // Create and show recommendation
+            const recommendation = document.createElement('div');
+            recommendation.className = 'lead-recommendation alert alert-info mt-3 border-0';
+            recommendation.style.backgroundColor = '#e0f2fe';
+            recommendation.innerHTML = message;
+            
+            document.querySelector('.lead-question').appendChild(recommendation);
+        }
+    </script>
+</body>
+</html>
